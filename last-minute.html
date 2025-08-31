@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Minute | WorldExplorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== WorldExplorer – Enhanced Modern Styles ===== */
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --muted: #7f8c8d;
+            --light: #ecf0f1;
+            --bg: #ffffff;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --urgent: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-head h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-head h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .section-head p.lead {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn.ghost:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn.small {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn.urgent {
+            background: var(--urgent);
+            animation: pulse 2s infinite;
+        }
+
+        .btn.urgent:hover {
+            background: #c0392b;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge.urgent {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--urgent);
+        }
+
+        /* Header Styles */
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.site-header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        header .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .brand .logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav a {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after, .nav a.active::after {
+            width: 70%;
+        }
+
+        .nav a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 1rem;
+            margin-top: 80px;
+        }
+
+        .hero .inner {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Card Styles */
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card .body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card .title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card .muted {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .card .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+
+        .card .original-price {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .card .discount {
+            background: var(--urgent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .card .action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .card .urgency {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--urgent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .countdown-item {
+            background: var(--light);
+            padding: 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .countdown-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--urgent);
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        /* Filter Styles */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Deal Highlights */
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight i {
+            color: var(--accent);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        /* Footer Styles */
+        footer.site-footer {
+            background: rgb(120, 146, 124);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+
+        footer .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        footer h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        footer a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #ecf0f1;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        footer .bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer .kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer .kicker i {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 1s ease;
+        }
+
+        /* Mobile Side Drawer */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .mobile-nav a {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .grid.cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            footer .cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .grid.cols-2, .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-head h2 {
+                font-size: 2rem;
+            }
+            
+            footer .cols {
+                grid-template-columns: 1fr;
+            }
+            
+            footer .bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                min-height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .countdown {
+                justify-content: center;
+            }
+            
+            .newsletter {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> 
+                WorldExplorer
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html" class="active"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Side Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html" class="active"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="inner">
+            <span class="badge urgent"><i class="fa-solid fa-bolt"></i> Limited Time Offers</span>
+            <h1>Deals that won't wait</h1>
+            <p>Limited seats • Dynamic pricing • Instant confirmation</p>
+            <div class="btn-container">
+                <a href="#deals" class="btn urgent">View Last Minute Deals</a>
+                <a href="book.html" class="btn ghost">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Urgency Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid cols-2">
+                    <div class="fade-in-left">
+                        <h2>Why Book Last Minute?</h2>
+                        <p>Our last-minute deals offer incredible savings on amazing travel experiences. These offers are perfect for spontaneous travelers or those looking for exceptional value.</p>
+                        <div class="list">
+                            <div class="row"><i class="fa-solid fa-percentage" style="color: var(--urgent);"></i><div>Save up to 40% on regular prices</div></div>
+                            <div class="row"><i class="fa-solid fa-bolt" style="color: var(--urgent);"></i><div>Instant confirmation</div></div>
+                            <div class="row"><i class="fa-solid fa-star" style="color: var(--urgent);"></i><div>Same quality experiences</div></div>
+                            <div class="row"><i class="fa-solid fa-shield-alt" style="color: var(--urgent);"></i><div>Fully protected bookings</div></div>
+                        </div>
+                    </div>
+                    <div class="fade-in-right">
+                        <div class="card">
+                            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Last Minute Travel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Last Minute Deals Section -->
+        <section class="section" id="deals">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="badge"><i class="fa-solid fa-location-dot"></i> Handpicked</span>
+                        <h2>Last Minute Deals</h2>
+                    </div>
+                    <p class="lead">Snag these limited-time offers before they're gone.</p>
+                </div>
+
+                <!-- Countdown Timer for Flash Sale -->
+                <div class="card" style="background: linear-gradient(135deg, var(--urgent), #c0392b); color: white; text-align: center; padding: 2rem; margin-bottom: 2rem;">
+                    <h3>🚨 Flash Sale Ending Soon! 🚨</h3>
+                    <p>These prices are only available for a limited time</p>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="hours">24</div>
+                            <div class="countdown-label">HOURS</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="minutes">00</div>
+                            <div class="countdown-label">MINUTES</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="seconds">00</div>
+                            <div class="countdown-label">SECONDS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid cols-3">
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 35%</div>
+                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Baku 3N">
+                        <div class="body">
+                            <div class="title">Baku 3N</div>
+                            <div class="muted">This weekend only • All inclusive</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> 4-star hotel</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Breakfast included</div>
+                            <div class="highlight"><i class="fas fa-plane"></i> Return flights</div>
+                            <div class="price">
+                                <span class="original-price">$459</span>
+                                <span>$299</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>Only 2 seats left!</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 30%</div>
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-0.3.5&q=85&fm=jpg&crop=entropy&cs=srgb&dl=patrick-langwallner-540218-unsplash.jpg&w=640" alt="Doha 3N">
+                        <div class="body">
+                            <div class="title">Doha 3N</div>
+                            <div class="muted">48-hour sale • Luxury experience</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> 5-star hotel</div>
+                            <div class="highlight"><i class="fas fa-swimming-pool"></i> Infinity pool</div>
+                            <div class="highlight"><i class="fas fa-bus"></i> City tour included</div>
+                            <div class="price">
+                                <span class="original-price">$470</span>
+                                <span>$329</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>5+ people looking</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 40%</div>
+                        <img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Muscat 3N">
+                        <div class="body">
+                            <div class="title">Muscat 3N</div>
+                            <div class="muted">Next 7 days • Cultural experience</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> Beachfront resort</div>
+                            <div class="highlight"><i class="fas fa-spa"></i> Free spa treatment</div>
+                            <div class="highlight"><i class="fas fa-car"></i> Airport transfers</div>
+                            <div class="price">
+                                <span class="original-price">$465</span>
+                                <span>$279</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>Limited availability</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 25%</div>
+                        <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dubai 4N">
+                        <div class="body">
+                            <div class="title">Dubai 4N</div>
+                            <div class="muted">Next 3 days • Desert safari included</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> Downtown location</div>
+                            <div class="highlight"><i class="fas fa-ticket-alt"></i> Burj Khalifa access</div>
+                            <div class="highlight"><i class="fas fa-camera"></i> Desert photoshoot</div>
+                            <div class="price">
+                                <span class="original-price">$799</span>
+                                <span>$599</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>Last 3 seats</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 35%</div>
+                        <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Istanbul 4N">
+                        <div class="body">
+                            <div class="title">Istanbul 4N</div>
+                            <div class="muted">This week only • Bosphorus cruise</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> Historic district</div>
+                            <div class="highlight"><i class="fas fa-ship"></i> Sunset cruise</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Turkish dinner</div>
+                            <div class="price">
+                                <span class="original-price">$620</span>
+                                <span>$399</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>Almost sold out</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="discount">SAVE 30%</div>
+                        <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bangkok 5N">
+                        <div class="body">
+                            <div class="title">Bangkok 5N</div>
+                            <div class="muted">Next 5 days • Street food tour</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> Riverside hotel</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Food tour included</div>
+                            <div class="highlight"><i class="fas fa-shopping-cart"></i> Market experience</div>
+                            <div class="price">
+                                <span class="original-price">$550</span>
+                                <span>$385</span>
+                            </div>
+                            <div class="urgency">
+                                <i class="fas fa-bolt"></i>
+                                <span>Limited rooms</span>
+                            </div>
+                            <div class="action">
+                                <a href="book.html" class="btn small urgent">Book Now</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>How Last Minute Deals Work</h2>
+                    <p class="lead">Quick and easy process to grab amazing last-minute offers</p>
+                </div>
+                <div class="grid cols-3">
+                    <div class="card fade-in">
+                        <div class="body" style="text-align: center;">
+                            <div class="icon" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>1. Browse Deals</h3>
+                            <p>Explore our curated selection of last-minute offers with significant savings.</p>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body" style="text-align: center;">
+                            <div class="icon" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                            <h3>2. Book Instantly</h3>
+                            <p>Select your deal and complete the quick booking process with instant confirmation.</p>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body" style="text-align: center;">
+                            <div class="icon" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                                <i class="fas fa-plane-departure"></i>
+                            </div>
+                            <h3>3. Travel Soon</h3>
+                            <p>Pack your bags and get ready for your amazing trip within days of booking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section">
+            <div class="container">
+                <div class="newsletter">
+                    <h2>Never Miss a Deal!</h2>
+                    <p>Subscribe to get exclusive last-minute offers delivered to your inbox</p>
+                    <form style="max-width: 500px; margin: 1.5rem auto; display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email address" style="flex: 1; padding: 1rem; border: none; border-radius: 50px;">
+                        <button type="submit" class="btn" style="background: white; color: var(--primary);">Subscribe</button>
+                    </form>
+                    <p style="font-size: 0.8rem; margin-top: 1rem;">We respect your privacy. Unsubscribe at any time.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-alt"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const overlay = document.getElementById('overlay');
+        
+        menuToggle.addEventListener('click', () => {
+            sideDrawer.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMenu() {
+            sideDrawer.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeDrawer.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-left, .fade-in-right');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translate(0, 0)';
+                }
+            });
+        }
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = 0;
+        });
+        
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+        });
+        
+        // Run on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const difference = tomorrow - now;
+            
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Set active navigation link
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.nav a, .mobile-nav a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add to favorites functionality
+        const favoriteButtons = document.querySelectorAll('.muted');
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.color = '#e74c3c';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

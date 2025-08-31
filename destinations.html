@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | WorldExplorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== WorldExplorer – Enhanced Modern Styles ===== */
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --muted: #7f8c8d;
+            --light: #ecf0f1;
+            --bg: #ffffff;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-head h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-head h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .section-head p.lead {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn.ghost:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn.small {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Header Styles */
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.site-header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        header .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .brand:hover {
+            transform: scale(1.05);
+        }
+
+        .brand .logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .brand:hover .logo {
+            transform: rotate(15deg);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav a {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after, .nav a.active::after {
+            width: 70%;
+        }
+
+        .nav a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 1rem;
+            margin-top: 80px;
+        }
+
+        .hero .inner {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Card Styles */
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card .body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card .title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card .muted {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .card .action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        /* List Styles */
+        .list {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .list .row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .list .row i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Destination Highlights */
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight i {
+            color: var(--accent);
+        }
+
+        /* Filter Styles */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Featured Destination */
+        .featured-destination {
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            border-radius: 15px;
+            padding: 3rem;
+            color: #fff;
+            margin-bottom: 3rem;
+        }
+
+        .featured-content {
+            max-width: 600px;
+        }
+
+        .featured-destination .badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        /* Footer Styles */
+        footer.site-footer {
+            background: rgb(120, 146, 124);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+
+        footer .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        footer h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        footer a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #ecf0f1;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        footer .bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer .kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer .kicker i {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 1s ease;
+        }
+
+        /* Mobile Side Drawer */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            color: var(--primary);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .mobile-nav a {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .grid.cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            footer .cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .grid.cols-2, .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-head h2 {
+                font-size: 2rem;
+            }
+            
+            footer .cols {
+                grid-template-columns: 1fr;
+            }
+            
+            footer .bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                min-height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .featured-destination {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> 
+                WorldExplorer
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html" class="active"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Side Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html" class="active"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-globe"></i> WorldExplorer</span>
+            <h1>Where to next?</h1>
+            <p>From islands to megacities — discover more.</p>
+            <div class="btn-container">
+                <a href="#destinations" class="btn">Explore Destinations</a>
+                <a href="book.html" class="btn ghost">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Featured Destination -->
+        <section class="section">
+            <div class="container">
+                <div class="featured-destination fade-in">
+                    <div class="featured-content">
+                        <span class="badge"><i class="fa-solid fa-crown"></i> Featured Destination</span>
+                        <h2>Maldives Paradise</h2>
+                        <p>Experience the ultimate luxury in overwater bungalows with crystal clear waters and pristine white sand beaches. Perfect for honeymooners and those seeking a tranquil escape.</p>
+                        <div class="btn-container" style="margin-top: 1.5rem;">
+                            <a href="packages.html" class="btn">View Packages</a>
+                            <a href="book.html" class="btn ghost">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destination Filters -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Explore by Category</h2>
+                    <p class="lead">Find your perfect destination based on your travel preferences</p>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All Destinations</button>
+                    <button class="filter-btn" data-filter="beach">Beach</button>
+                    <button class="filter-btn" data-filter="cultural">Cultural</button>
+                    <button class="filter-btn" data-filter="adventure">Adventure</button>
+                    <button class="filter-btn" data-filter="city">City</button>
+                    <button class="filter-btn" data-filter="religious">Religious</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Destinations Section -->
+        <section class="section" id="destinations">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="badge"><i class="fa-solid fa-location-dot"></i> Handpicked</span>
+                        <h2>Top Destinations</h2>
+                    </div>
+                    <p class="lead">Cities and experiences our travelers can't stop talking about.</p>
+                </div>
+                <div class="grid cols-3">
+                    <article class="card fade-in-up" data-category="beach">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bali">
+                        <div class="body">
+                            <div class="title">Bali</div>
+                            <div class="muted">Beaches, temples and lush terraces</div>
+                            <div class="highlight"><i class="fas fa-sun"></i> Perfect weather year-round</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Exquisite local cuisine</div>
+                            <div class="highlight"><i class="fas fa-spa"></i> World-class spas</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up" data-category="cultural">
+                        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Istanbul">
+                        <div class="body">
+                            <div class="title">Istanbul</div>
+                            <div class="muted">Mosques, bazaars and Bosphorus</div>
+                            <div class="highlight"><i class="fas fa-history"></i> Rich historical sites</div>
+                            <div class="highlight"><i class="fas fa-shopping-cart"></i> Vibrant markets</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Unique culinary experiences</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up" data-category="city">
+                        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="London">
+                        <div class="body">
+                            <div class="title">London</div>
+                            <div class="muted">Museums, musicals and markets</div>
+                            <div class="highlight"><i class="fas fa-landmark"></i> Iconic landmarks</div>
+                            <div class="highlight"><i class="fas fa-theater-masks"></i> World-class theater</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> Diverse food scene</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up" data-category="city">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dubai">
+                        <div class="body">
+                            <div class="title">Dubai</div>
+                            <div class="muted">Skylines, shopping and safaris</div>
+                            <div class="highlight"><i class="fas fa-building"></i> Architectural marvels</div>
+                            <div class="highlight"><i class="fas fa-shopping-bag"></i> Luxury shopping</div>
+                            <div class="highlight"><i class="fas fa-camera"></i> Instagrammable spots</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up" data-category="cultural">
+                        <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bangkok">
+                        <div class="body">
+                            <div class="title">Bangkok</div>
+                            <div class="muted">Street food heaven</div>
+                            <div class="highlight"><i class="fas fa-utensils"></i> World's best street food</div>
+                            <div class="highlight"><i class="fas fa-shopping-cart"></i> Vibrant night markets</div>
+                            <div class="highlight"><i class="fas fa-spa"></i> Affordable luxury spas</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up" data-category="religious">
+                        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Makkah & Madinah">
+                        <div class="body">
+                            <div class="title">Makkah & Madinah</div>
+                            <div class="muted">Spiritual journey</div>
+                            <div class="highlight"><i class="fas fa-mosque"></i> Holiest Islamic sites</div>
+                            <div class="highlight"><i class="fas fa-hotel"></i> Premium accommodations</div>
+                            <div class="highlight"><i class="fas fa-users"></i> Guided group tours</div>
+                            <div class="action">
+                                <a href="packages.html" class="btn small">View Packages</a>
+                                <a href="#" class="muted"><i class="far fa-heart"></i> Save</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Destinations Section -->
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Why Explore With WorldExplorer?</h2>
+                    <p class="lead">We make destination exploration seamless and memorable</p>
+                </div>
+                <div class="grid cols-3">
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fas fa-passport" style="color: #3498db; margin-right: 10px;"></i> Local Expertise</div>
+                            <div class="muted">Our team has firsthand experience in each destination, providing you with authentic recommendations and insider tips.</div>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fas fa-map-marked-alt" style="color: #2ecc71; margin-right: 10px;"></i> Curated Experiences</div>
+                            <div class="muted">We've carefully selected each destination to ensure you have access to the most rewarding and authentic travel experiences.</div>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fas fa-shield-alt" style="color: #f39c12; margin-right: 10px;"></i> Travel With Confidence</div>
+                            <div class="muted">Our 24/7 support team is always available to assist you during your travels, ensuring peace of mind throughout your journey.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section">
+            <div class="container">
+                <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; text-align: center; padding: 3rem;">
+                    <h2>Get Destination Inspiration</h2>
+                    <p>Subscribe to our newsletter for the latest travel guides, exclusive deals, and destination highlights.</p>
+                    <form style="max-width: 500px; margin: 1.5rem auto; display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email address" style="flex: 1; padding: 1rem; border: none; border-radius: 50px;">
+                        <button type="submit" class="btn" style="background: white; color: var(--primary);">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-alt"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const overlay = document.getElementById('overlay');
+        
+        menuToggle.addEventListener('click', () => {
+            sideDrawer.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMenu() {
+            sideDrawer.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeDrawer.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-left, .fade-in-right');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translate(0, 0)';
+                }
+            });
+        }
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = 0;
+        });
+        
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+        });
+        
+        // Run on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Destination filtering functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const destinationCards = document.querySelectorAll('.card[data-category]');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                // Show all cards if filter is 'all'
+                if (filter === 'all') {
+                    destinationCards.forEach(card => {
+                        card.style.display = 'flex';
+                    });
+                    return;
+                }
+                
+                // Hide cards that don't match the filter
+                destinationCards.forEach(card => {
+                    if (card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Set active navigation link
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.nav a, .mobile-nav a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add to favorites functionality
+        const favoriteButtons = document.querySelectorAll('.muted');
+        favoriteButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.style.color = '#e74c3c';
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.style.color = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

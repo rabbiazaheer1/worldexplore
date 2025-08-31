@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | WorldExplorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> WorldExplorer
+            </a>
+
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="hero" style="background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-newspaper"></i> Travel Blog</span>
+            <h1>Travel Tips & Insights</h1>
+            <p>Discover the latest travel trends, destination guides, and expert advice.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Latest Articles</h2>
+                    <p class="lead">Stay informed with our travel experts' insights and recommendations.</p>
+                </div>
+                
+                <div class="grid cols-2">
+                    <article class="card fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Travel Packing Tips">
+                        <div class="body">
+                            <div class="title">10 Essential Packing Tips for Long-Term Travel</div>
+                            <div class="muted">Learn how to pack efficiently for extended trips without overpacking. Our experts share their proven strategies.</div>
+                            <a href="#" class="btn" style="margin-top: 1rem;">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bali Travel Guide">
+                        <div class="body">
+                            <div class="title">The Ultimate Bali Travel Guide: 2024 Edition</div>
+                            <div class="muted">Discover the best places to visit, eat, and stay in Bali. Updated with the latest information for 2024.</div>
+                            <a href="#" class="btn" style="margin-top: 1rem;">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Travel on a Budget">
+                        <div class="body">
+                            <div class="title">How to Travel the World on a Budget</div>
+                            <div class="muted">Proven strategies to see the world without breaking the bank. Learn about saving on flights, accommodation, and experiences.</div>
+                            <a href="#" class="btn" style="margin-top: 1rem;">Read More</a>
+                        </div>
+                    </article>
+                    
+                    <article class="card fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Solo Travel">
+                        <div class="body">
+                            <div class="title">The Rise of Solo Travel: Tips for Your First Solo Adventure</div>
+                            <div class="muted">Everything you need to know about traveling alone safely and enjoyably. Destinations perfect for solo travelers.</div>
+                            <a href="#" class="btn" style="margin-top: 1rem;">Read More</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="section-head" style="margin-top: 4rem;">
+                    <h2>Travel Categories</h2>
+                </div>
+                
+                <div class="grid cols-4">
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-umbrella-beach" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Beach Destinations</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-mountain" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Adventure Travel</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-utensils" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Food & Culture</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-suitcase-rolling" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Travel Tips</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-halved"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+[file content end]

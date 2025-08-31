@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | WorldExplorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== WorldExplorer – Enhanced Modern Styles ===== */
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --muted: #7f8c8d;
+            --light: #ecf0f1;
+            --bg: #ffffff;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-head h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-head h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .section-head p.lead {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn.ghost:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Header Styles */
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.site-header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        header .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .brand .logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav a {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after, .nav a.active::after {
+            width: 70%;
+        }
+
+        .nav a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 1rem;
+            margin-top: 80px;
+        }
+
+        .hero .inner {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Card Styles */
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card .body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card .title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card .muted {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .card .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: auto;
+        }
+
+        /* List Styles */
+        .list {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .list .row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .list .row i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Team Styles */
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 5px solid #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .role {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .team-member .social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-member .social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .team-member .social a:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-item .number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-item .label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: #fff;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -13px;
+        }
+
+        .right::after {
+            left: -13px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: #fff;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .timeline-content p {
+            margin-bottom: 0;
+        }
+
+        /* Footer Styles */
+        footer.site-footer {
+            background: rgb(120, 146, 124);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+
+        footer .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        footer h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        footer a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #ecf0f1;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        footer .bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer .kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer .kicker i {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 1s ease;
+        }
+
+        /* Notice Box */
+        .notice {
+            background: #fff9e6;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        /* Mobile Side Drawer */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding: 0;
+        }
+
+        .mobile-nav a {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .grid.cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 15px;
+            }
+            
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            footer .cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .grid.cols-2, .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-head h2 {
+                font-size: 2rem;
+            }
+            
+            footer .cols {
+                grid-template-columns: 1fr;
+            }
+            
+            footer .bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                min-height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .stats .grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-item .number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> 
+                WorldExplorer
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html" class="active"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Side Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html" class="active"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-globe"></i> WorldExplorer</span>
+            <h1>We design travel that feels personal</h1>
+            <p>Built on trust, value and care.</p>
+            <div class="btn-container">
+                <a href="packages.html" class="btn">View Packages</a>
+                <a href="book.html" class="btn ghost">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Our Story Section -->
+        <section class="section">
+            <div class="container grid cols-2">
+                <div class="fade-in-left">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2010, WorldExplorer began with a simple mission: to make world-class travel experiences accessible to everyone. What started as a small team of travel enthusiasts has grown into a globally recognized travel agency with offices in 12 countries.</p>
+                    <div class="list">
+                        <div class="row">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>Started by travelers for travelers</div>
+                        </div>
+                        <div class="row">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>Local expertise with global reach</div>
+                        </div>
+                        <div class="row">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>Thousands of happy customers</div>
+                        </div>
+                    </div>
+                    <p>Our team of experienced travel consultants has visited over 80 countries, giving us firsthand knowledge to craft the perfect itineraries for our clients. We believe that travel has the power to transform lives and broaden perspectives.</p>
+                </div>
+                <div class="fade-in-right">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Our Story">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="grid cols-4">
+                    <div class="stat-item fade-in">
+                        <span class="number" id="stat1">0</span>
+                        <span class="label">Happy Travelers</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="number" id="stat2">0</span>
+                        <span class="label">Destinations</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="number" id="stat3">0</span>
+                        <span class="label">Travel Experts</span>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <span class="number" id="stat4">0</span>
+                        <span class="label">Awards Won</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Timeline -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Journey</h2>
+                    <p class="lead">Milestones that shaped WorldExplorer into what it is today</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item left fade-in">
+                        <div class="timeline-content">
+                            <h3>2010</h3>
+                            <p>Founded with a small office in London and a big vision for global travel</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right fade-in">
+                        <div class="timeline-content">
+                            <h3>2013</h3>
+                            <p>Expanded to North America with offices in New York and Toronto</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left fade-in">
+                        <div class="timeline-content">
+                            <h3>2015</h3>
+                            <p>Launched our award-winning customized travel planning service</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right fade-in">
+                        <div class="timeline-content">
+                            <h3>2018</h3>
+                            <p>Received the "World's Best Travel Agency" award from Travel & Leisure</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left fade-in">
+                        <div class="timeline-content">
+                            <h3>2021</h3>
+                            <p>Expanded our digital services to offer virtual travel experiences during pandemic</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right fade-in">
+                        <div class="timeline-content">
+                            <h3>2023</h3>
+                            <p>Launched sustainable travel initiative with carbon-neutral options</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Team -->
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Meet Our Team</h2>
+                    <p class="lead">Passionate travel experts dedicated to crafting your perfect journey</p>
+                </div>
+                <div class="grid cols-4">
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Johnson">
+                        <h3>Sarah Johnson</h3>
+                        <div class="role">Founder & CEO</div>
+                        <p>With over 15 years in the travel industry, Sarah's vision drives WorldExplorer's mission.</p>
+                        <div class="social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Michael Chen">
+                        <h3>Michael Chen</h3>
+                        <div class="role">Head of Operations</div>
+                        <p>Michael ensures that every aspect of your journey is seamless and exceptional.</p>
+                        <div class="social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Emily Rodriguez">
+                        <h3>Emily Rodriguez</h3>
+                        <div class="role">Travel Designer</div>
+                        <p>Emily specializes in creating customized itineraries for luxury and adventure travel.</p>
+                        <div class="social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Kim">
+                        <h3>David Kim</h3>
+                        <div class="role">Customer Experience</div>
+                        <p>David and his team provide 24/7 support to ensure your travels are worry-free.</p>
+                        <div class="social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Values</h2>
+                    <p class="lead">The principles that guide everything we do</p>
+                </div>
+                <div class="grid cols-3">
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fa-solid fa-heart" style="color: #e74c3c; margin-right: 10px;"></i> Passion for Travel</div>
+                            <div class="muted">We live and breathe travel. Our team is comprised of avid explorers who are always discovering new destinations and experiences to share with our clients.</div>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fa-solid fa-shield-alt" style="color: #3498db; margin-right: 10px;"></i> Integrity</div>
+                            <div class="muted">We believe in transparent pricing and honest recommendations. Your trust is our most valuable asset, and we work hard to earn and keep it.</div>
+                        </div>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="body">
+                            <div class="title"><i class="fa-solid fa-leaf" style="color: #2ecc71; margin-right: 10px;"></i> Sustainability</div>
+                            <div class="muted">We're committed to promoting responsible travel that supports local communities and minimizes environmental impact.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notice Section -->
+        <section class="section">
+            <div class="container notice">
+                <strong>Note:</strong> This is a frontend-only demo. Integrate your backend or CMS later without changing page structure or styles.
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-alt"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const overlay = document.getElementById('overlay');
+        
+        menuToggle.addEventListener('click', () => {
+            sideDrawer.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMenu() {
+            sideDrawer.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeDrawer.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-left, .fade-in-right');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translate(0, 0)';
+                }
+            });
+        }
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = 0;
+        });
+        
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+        });
+        
+        document.querySelectorAll('.fade-in-left').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateX(-30px)';
+        });
+        
+        document.querySelectorAll('.fade-in-right').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateX(30px)';
+        });
+        
+        // Run on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Animated counter for stats
+        function animateCounter(el, target, duration) {
+            let startTime = null;
+            const startValue = 0;
+            
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * (target - startValue) + startValue);
+                el.textContent = value.toLocaleString();
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            }
+            
+            window.requestAnimationFrame(step);
+        }
+        
+        // Start counter animation when stats section is in view
+        function checkStats() {
+            const statsSection = document.querySelector('.stats');
+            if (!statsSection) return;
+            
+            const statsPosition = statsSection.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if (statsPosition < screenPosition && !statsSection.classList.contains('animated')) {
+                statsSection.classList.add('animated');
+                
+                animateCounter(document.getElementById('stat1'), 12500, 2000);
+                animateCounter(document.getElementById('stat2'), 87, 2000);
+                animateCounter(document.getElementById('stat3'), 42, 2000);
+                animateCounter(document.getElementById('stat4'), 15, 2000);
+            }
+        }
+        
+        window.addEventListener('scroll', checkStats);
+        
+        // Set active navigation link
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.nav a, .mobile-nav a');
+        
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

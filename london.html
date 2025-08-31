@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Office | WorldExplorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== WorldExplorer – Enhanced Modern Styles ===== */
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #f39c12;
+            --dark: #2c3e50;
+            --muted: #7f8c8d;
+            --light: #ecf0f1;
+            --bg: #ffffff;
+            --overlay: rgba(0, 0, 0, 0.6);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-head h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-head h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .section-head p.lead {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn.ghost:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Header Styles */
+        header.site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        header.site-header.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        header .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .brand .logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav a {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover::after, .nav a.active::after {
+            width: 70%;
+        }
+
+        .nav a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 6rem 1rem;
+            margin-top: 80px;
+        }
+
+        .hero .inner {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero .btn-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Card Styles */
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card .body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card .title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card .muted {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .card .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: auto;
+        }
+
+        /* Office Info Styles */
+        .office-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Team Styles */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-member .body {
+            padding: 1.5rem;
+        }
+
+        .team-member .name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .team-member .role {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Map Styles */
+        .map-container {
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* List Styles */
+        .list {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .list .row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .list .row i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Footer Styles */
+        footer.site-footer {
+            background: rgb(120, 146, 124);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+
+        footer .cols {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        footer h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        footer h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        footer a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #ecf0f1;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+            padding-left: 0.5rem;
+        }
+
+        footer .bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer .kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        footer .kicker i {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        .fade-in-left {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .fade-in-right {
+            animation: fadeInRight 1s ease;
+        }
+
+        /* Mobile Side Drawer */
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding: 0;
+        }
+
+        .mobile-nav a {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+
+        .mobile-nav a:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .grid.cols-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            footer .cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .grid.cols-2, .grid.cols-3, .grid.cols-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-head h2 {
+                font-size: 2rem;
+            }
+            
+            footer .cols {
+                grid-template-columns: 1fr;
+            }
+            
+            footer .bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                min-height: 60vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> 
+                WorldExplorer
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Side Drawer -->
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-building"></i> WorldExplorer UK</span>
+            <h1>London Office</h1>
+            <p>Your gateway to exceptional travel experiences from the heart of London</p>
+            <div class="btn-container">
+                <a href="#contact" class="btn">Contact Us</a>
+                <a href="packages.html" class="btn ghost">View Packages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Office Information Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="badge"><i class="fa-solid fa-location-dot"></i> Our Location</span>
+                        <h2>WorldExplorer London</h2>
+                    </div>
+                    <p class="lead">Our London office serves as the European hub for crafting unforgettable travel experiences with personalized service and expert local knowledge.</p>
+                </div>
+
+                <div class="office-info">
+                    <div class="info-card fade-in">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location</h3>
+                        <p>123 Travel Street<br>Westminster<br>London SW1A 1AA</p>
+                    </div>
+
+                    <div class="info-card fade-in">
+                        <i class="fas fa-clock"></i>
+                        <h3>Opening Hours</h3>
+                        <p>Monday-Friday: 9am-6pm<br>Saturday: 10am-4pm<br>Sunday: Closed</p>
+                    </div>
+
+                    <div class="info-card fade-in">
+                        <i class="fas fa-phone"></i>
+                        <h3>Contact</h3>
+                        <p>Phone: +44 20 7946 0958<br>Email: london@worldexplorer.com<br>WhatsApp: +44 7890 123456</p>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.6804365878874!2d-0.1246254227892899!3d51.50073251192071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604ce3941eb1f%3A0x1a5b356eaef5030!2sTrafalgar%20Square!5e0!3m2!1sen!2suk!4v1701794156821!5m2!1sen!2suk" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <span class="badge"><i class="fa-solid fa-concierge-bell"></i> Services</span>
+                    <h2>What We Offer</h2>
+                    <p class="lead">Our London office provides comprehensive travel services tailored to your needs</p>
+                </div>
+
+                <div class="grid cols-3">
+                    <article class="card fade-in-up">
+                        <div class="image-placeholder" style="background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);">
+                            <i class="fas fa-globe-europe"></i>
+                            <span>European Tours</span>
+                        </div>
+                        <div class="body">
+                            <div class="title">European Adventures</div>
+                            <div class="muted">Curated experiences across Europe</div>
+                            <p>From romantic Paris getaways to Mediterranean cruises, our European experts craft perfect itineraries for every traveler.</p>
+                            <a href="packages.html#europe" class="btn" style="width: 100%; text-align: center; margin-top: 1rem;">Explore Europe</a>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="image-placeholder" style="background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <span>Luxury Getaways</span>
+                        </div>
+                        <div class="body">
+                            <div class="title">Luxury Travel</div>
+                            <div class="muted">Five-star experiences worldwide</div>
+                            <p>Indulge in premium travel experiences with our luxury division, featuring exclusive resorts and personalized service.</p>
+                            <a href="packages.html#luxury" class="btn" style="width: 100%; text-align: center; margin-top: 1rem;">Luxury Options</a>
+                        </div>
+                    </article>
+
+                    <article class="card fade-in-up">
+                        <div class="image-placeholder" style="background: linear-gradient(135deg, #9b59b6 0%, #34495e 100%);">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business Travel</span>
+                        </div>
+                        <div class="body">
+                            <div class="title">Corporate Solutions</div>
+                            <div class="muted">Efficient business travel management</div>
+                            <p>Streamline your corporate travel with our dedicated business travel team, offering cost-effective solutions and 24/7 support.</p>
+                            <a href="services.html#business" class="btn" style="width: 100%; text-align: center; margin-top: 1rem;">Business Services</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="badge"><i class="fa-solid fa-people-group"></i> Our Team</span>
+                    <h2>Meet Our London Experts</h2>
+                    <p class="lead">Our dedicated team of travel consultants are here to make your journey extraordinary</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Johnson">
+                        <div class="body">
+                            <div class="name">Sarah Johnson</div>
+                            <div class="role">Senior Travel Consultant</div>
+                            <div class="muted">Specializing in European luxury travel with over 10 years of experience.</div>
+                        </div>
+                    </div>
+
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Chen">
+                        <div class="body">
+                            <div class="name">David Chen</div>
+                            <div class="role">Business Travel Manager</div>
+                            <div class="muted">Expert in corporate travel solutions and expense management.</div>
+                        </div>
+                    </div>
+
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Emily Walker">
+                        <div class="body">
+                            <div class="name">Emily Walker</div>
+                            <div class="role">Adventure Travel Specialist</div>
+                            <div class="muted">Creates unforgettable adventure trips across six continents.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <span class="badge"><i class="fa-solid fa-envelope"></i> Get In Touch</span>
+                    <h2>Contact Our London Office</h2>
+                    <p class="lead">Reach out to us for personalized travel planning and assistance</p>
+                </div>
+
+                <div class="grid cols-2">
+                    <div class="fade-in-left">
+                        <form class="card" style="padding: 2rem;">
+                            <h3 style="margin-bottom: 1.5rem;">Send us a message</h3>
+                            <div style="display: grid; gap: 1rem;">
+                                <input type="text" placeholder="Your Name" required style="padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                                <input type="email" placeholder="Your Email" required style="padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                                <input type="tel" placeholder="Your Phone" style="padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                                <select style="padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                                    <option>General Inquiry</option>
+                                    <option>Booking Assistance</option>
+                                    <option>Corporate Travel</option>
+                                    <option>Other</option>
+                                </select>
+                                <textarea placeholder="Your Message" rows="5" style="padding: 1rem; border-radius: 8px; border: 1px solid #ddd;"></textarea>
+                                <button type="submit" class="btn">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="fade-in-right">
+                        <div class="card" style="padding: 2rem;">
+                            <h3 style="margin-bottom: 1.5rem;">Visit us</h3>
+                            <div class="list">
+                                <div class="row">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>123 Travel Street, Westminster, London SW1A 1AA</div>
+                                </div>
+                                <div class="row">
+                                    <i class="fas fa-phone"></i>
+                                    <div>+44 20 7946 0958</div>
+                                </div>
+                                <div class="row">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>london@worldexplorer.com</div>
+                                </div>
+                                <div class="row">
+                                    <i class="fas fa-clock"></i>
+                                    <div>Monday-Friday: 9am-6pm<br>Saturday: 10am-4pm<br>Sunday: Closed</div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem;">
+                                <h3 style="margin-bottom: 1rem;">Follow us</h3>
+                                <div style="display: flex; gap: 1rem;">
+                                    <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #3b5998; color: white; border-radius: 50%;"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #1da1f2; color: white; border-radius: 50%;"><i class="fab fa-twitter"></i></a>
+                                    <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #0077b5; color: white; border-radius: 50%;"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #e4405f; color: white; border-radius: 50%;"><i class="fab fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-halved"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const overlay = document.getElementById('overlay');
+
+        if (menuToggle && sideDrawer && closeDrawer && overlay) {
+            menuToggle.addEventListener('click', () => {
+                sideDrawer.classList.add('open');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            function closeMenu() {
+                sideDrawer.classList.remove('open');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            closeDrawer.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu);
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-left, .fade-in-right');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translate(0, 0)';
+                }
+            });
+        }
+
+        // Set initial state for animated elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = 0;
+        });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+        });
+
+        document.querySelectorAll('.fade-in-left').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateX(-30px)';
+        });
+
+        document.querySelectorAll('.fade-in-right').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateX(30px)';
+        });
+
+        // Run on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Set active navigation link
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.nav a, .mobile-nav a');
+
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('href');
+            if (linkPage === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Form submission
+        const contactForm = document.querySelector('form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! Our London team will contact you shortly.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>

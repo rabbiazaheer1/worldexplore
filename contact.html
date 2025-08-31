@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WorldExplorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> WorldExplorer
+            </a>
+
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="hero" style="background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-headset"></i> We're Here to Help</span>
+            <h1>Get In Touch</h1>
+            <p>Have questions about your dream vacation? Our travel experts are ready to assist you.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="grid cols-2">
+                    <div class="fade-in-left">
+                        <h2>Contact Information</h2>
+                        <p>Reach out to us through any of the following channels. Our team is available 24/7 to assist with your travel needs.</p>
+                        
+                        <div class="list" style="margin-top: 2rem;">
+                            <div class="row">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <strong>Head Office</strong><br>
+                                    123 Travel Street, Tourism District<br>
+                                    London, UK TW1 2AB
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <strong>Phone</strong><br>
+                                    +44 20 1234 5678
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    info@worldexplorer.com
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-clock"></i>
+                                <div>
+                                    <strong>Business Hours</strong><br>
+                                    Monday - Friday: 9am - 8pm<br>
+                                    Saturday: 10am - 6pm<br>
+                                    Sunday: 11am - 4pm
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <h3>Follow Us</h3>
+                            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                                <a href="#" class="btn" style="padding: 0.5rem;"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="btn" style="padding: 0.5rem;"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="btn" style="padding: 0.5rem;"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="btn" style="padding: 0.5rem;"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in-right">
+                        <div class="card">
+                            <div class="body">
+                                <h3>Send us a Message</h3>
+                                <form class="grid">
+                                    <div>
+                                        <input type="text" placeholder="Your Name" required>
+                                    </div>
+                                    <div>
+                                        <input type="email" placeholder="Your Email" required>
+                                    </div>
+                                    <div>
+                                        <input type="tel" placeholder="Your Phone">
+                                    </div>
+                                    <div>
+                                        <select required>
+                                            <option value="" disabled selected>Select Inquiry Type</option>
+                                            <option value="booking">Booking Inquiry</option>
+                                            <option value="general">General Question</option>
+                                            <option value="custom">Custom Package</option>
+                                            <option value="complaint">Complaint</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <textarea placeholder="Your Message" required></textarea>
+                                    </div>
+                                    <div>
+                                        <button type="submit" class="btn">Send Message</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Global Offices</h2>
+                    <p class="lead">We have offices around the world to serve you better.</p>
+                </div>
+                
+                <div class="grid cols-3">
+                    <div class="card">
+                        <div class="body">
+                            <div class="title">London Office</div>
+                            <div class="muted">
+                                123 Travel Street<br>
+                                Tourism District<br>
+                                London, UK TW1 2AB<br>
+                                +44 20 1234 5678
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body">
+                            <div class="title">New York Office</div>
+                            <div class="muted">
+                                456 Adventure Avenue<br>
+                                Manhattan<br>
+                                New York, NY 10001<br>
+                                +1 212 555 7890
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body">
+                            <div class="title">Dubai Office</div>
+                            <div class="muted">
+                                789 Explorer Tower<br>
+                                Downtown Dubai<br>
+                                Dubai, UAE<br>
+                                +971 4 234 5678
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-halved"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

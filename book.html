@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now | WorldExplorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="bar container">
+            <a href="index.html" class="brand">
+                <div class="logo">🌍</div> WorldExplorer
+            </a>
+
+            <nav class="nav desktop-nav">
+                <a href="index.html"><i class="fa fa-home"></i> Home</a>
+                <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+                <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+                <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+                <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+                <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+                <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+                <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+            </nav>
+
+            <div class="cta">
+                <a href="book.html" class="btn"><i class="fa fa-book"></i> Book Now</a>
+                <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-drawer" id="sideDrawer">
+        <button class="close-btn" id="closeDrawer"><i class="fa fa-times"></i></button>
+        <nav class="mobile-nav">
+            <a href="index.html"><i class="fa fa-home"></i> Home</a>
+            <a href="packages.html"><i class="fa fa-box"></i> Packages</a>
+            <a href="destinations.html"><i class="fa fa-map-marker-alt"></i> Destinations</a>
+            <a href="services.html"><i class="fa fa-cogs"></i> Services</a>
+            <a href="partners.html"><i class="fa fa-handshake"></i> Partners</a>
+            <a href="last-minute.html"><i class="fa fa-clock"></i> Last Minute</a>
+            <a href="about.html"><i class="fa fa-info-circle"></i> About</a>
+            <a href="contact.html"><i class="fa fa-phone"></i> Contact</a>
+        </nav>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="hero" style="background: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;">
+        <div class="inner">
+            <span class="badge"><i class="fa-solid fa-calendar-check"></i> Secure Your Adventure</span>
+            <h1>Book Your Dream Vacation</h1>
+            <p>Fill out the form below and our travel experts will contact you to finalize your booking.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="grid cols-2">
+                    <div class="fade-in-left">
+                        <h2>Booking Process</h2>
+                        <p>Booking with WorldExplorer is simple and secure. Follow these steps:</p>
+                        
+                        <div class="list" style="margin-top: 2rem;">
+                            <div class="row">
+                                <i class="fa-solid fa-1" style="background: var(--primary); color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                                <div>
+                                    <strong>Fill out the booking form</strong><br>
+                                    Provide your travel details and preferences
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-2" style="background: var(--primary); color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                                <div>
+                                    <strong>Receive a customized proposal</strong><br>
+                                    Our experts will create a tailored itinerary
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-3" style="background: var(--primary); color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                                <div>
+                                    <strong>Review and confirm</strong><br>
+                                    Approve the proposal and make payment
+                                </div>
+                            </div>
+                            <div class="row">
+                                <i class="fa-solid fa-4" style="background: var(--primary); color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"></i>
+                                <div>
+                                    <strong>Receive travel documents</strong><br>
+                                    Get all necessary documents and information
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="notice" style="margin-top: 2rem;">
+                            <h4><i class="fa-solid fa-info-circle"></i> Important Information</h4>
+                            <p>All bookings are subject to availability. For last-minute bookings, please call us directly at +44 20 1234 5678.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in-right">
+                        <div class="card">
+                            <div class="body">
+                                <h3>Booking Request Form</h3>
+                                <form class="grid">
+                                    <div>
+                                        <input type="text" placeholder="Full Name" required>
+                                    </div>
+                                    <div>
+                                        <input type="email" placeholder="Email Address" required>
+                                    </div>
+                                    <div>
+                                        <input type="tel" placeholder="Phone Number" required>
+                                    </div>
+                                    <div>
+                                        <select required>
+                                            <option value="" disabled selected>Destination Interested In</option>
+                                            <option value="bali">Bali, Indonesia</option>
+                                            <option value="istanbul">Istanbul, Türkiye</option>
+                                            <option value="dubai">Dubai, UAE</option>
+                                            <option value="london">London, UK</option>
+                                            <option value="bangkok">Bangkok, Thailand</option>
+                                            <option value="umrah">Makkah & Madinah</option>
+                                            <option value="other">Other Destination</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid cols-2">
+                                        <div>
+                                            <label>Travel Date From</label>
+                                            <input type="date" required>
+                                        </div>
+                                        <div>
+                                            <label>Travel Date To</label>
+                                            <input type="date" required>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <select required>
+                                            <option value="" disabled selected>Number of Travelers</option>
+                                            <option value="1">1 Traveler</option>
+                                            <option value="2">2 Travelers</option>
+                                            <option value="3">3 Travelers</option>
+                                            <option value="4">4 Travelers</option>
+                                            <option value="5+">5+ Travelers</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <textarea placeholder="Special Requests or Requirements"></textarea>
+                                    </div>
+                                    <div>
+                                        <button type="submit" class="btn">Submit Booking Request</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" style="background: #f8f9fa;">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Why Book With Us?</h2>
+                </div>
+                
+                <div class="grid cols-3">
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-lock" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Secure Payments</div>
+                            <div class="muted">Your payment information is protected with industry-standard encryption.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-hand-holding-heart" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">Best Price Guarantee</div>
+                            <div class="muted">Found a lower price? We'll match it and give you an additional discount.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="body" style="text-align: center;">
+                            <i class="fa-solid fa-headset" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                            <div class="title">24/7 Support</div>
+                            <div class="muted">Our travel experts are available around the clock to assist you.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="cols">
+                <div>
+                    <h4>Agency</h4>
+                    <a href="agency.html">About Our Agency</a>
+                    <a href="london.html">London Office</a>
+                    <a href="america.html">America Desk</a>
+                    <a href="china.html">China Desk</a>
+                    <a href="hongkong.html">Hong Kong Desk</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="services.html#tours">Custom Tours</a>
+                    <a href="services.html#hotels">Hotel Booking</a>
+                    <a href="services.html#flights">Flight Booking</a>
+                    <a href="insurance.html">Travel Insurance</a>
+                    <a href="payment.html">Secure Payment</a>
+                    <a href="tourism.html">Tourism Guides</a>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a href="packages.html">Packages</a>
+                    <a href="destinations.html">Top Destinations</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="last-minute.html">Last Minute Deals</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="contact.html">Contact</a>
+                    <a href="about.html">About</a>
+                    <a href="book.html">Book Now</a>
+                    <a href="payment.html">Payments</a>
+                    <a href="insurance.html">Insurance</a>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>© <span id="year"></span> WorldExplorer — All rights reserved.</span>
+                <span class="kicker"><i class="fa-solid fa-shield-halved"></i> Secure bookings. Transparent pricing. 24/7 support.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
